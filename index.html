@@ -313,6 +313,35 @@
   }
 
   /* ---------- Sections ---------- */
+
+  /* ---------- Creators (talent management) ---------- */
+  .talent-sec{padding:110px 0 30px;}
+  .talent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:44px;}
+  .talent-head > div{max-width:640px;}
+  .talent-head h2{font-size:clamp(2.1rem,4.4vw,3.5rem);margin:16px 0 18px;}
+  .talent-head h2 em{font-family:var(--f-serif);font-weight:400;letter-spacing:-0.01em;}
+  .talent-head p{color:var(--ink-2);font-size:1.08rem;max-width:56ch;}
+  .talent-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+  .t-card{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--night);color:#fff;text-decoration:none;box-shadow:0 26px 50px -30px rgba(11,16,32,0.6);transition:transform .5s var(--ease),box-shadow .5s var(--ease);}
+  .t-card:hover,.t-card:focus-visible{transform:translateY(-6px);box-shadow:0 36px 60px -30px rgba(11,16,32,0.75);}
+  .t-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+  .t-card:hover img,.t-card:focus-visible img{transform:scale(1.05);}
+  .t-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,19,0) 40%,rgba(6,9,19,0.9) 100%);}
+  .t-card.ex{box-shadow:0 0 0 2px var(--yellow),0 26px 50px -30px rgba(11,16,32,0.6);}
+  .t-card.ex:hover,.t-card.ex:focus-visible{box-shadow:0 0 0 2px var(--yellow),0 36px 60px -30px rgba(11,16,32,0.75);}
+  .t-badge{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--yellow);color:var(--night);font-size:12px;font-weight:700;letter-spacing:.01em;}
+  .t-badge svg{width:11px;height:11px;}
+  .t-info{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;}
+  .t-name{display:block;font:700 clamp(1.25rem,1.8vw,1.55rem)/1.1 var(--f-display);letter-spacing:-0.03em;}
+  .t-meta{display:block;margin-top:4px;font-size:13.5px;color:rgba(255,255,255,0.72);}
+  .t-stat{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:600;}
+  .talent-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;}
+  @media (max-width:900px){ .talent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} .talent-sec{padding:90px 0 20px;} }
+  @media (max-width:600px){
+    .talent-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 18px;scroll-padding:0 24px;scrollbar-width:none;}
+    .talent-grid::-webkit-scrollbar{display:none;}
+    .talent-grid > li{scroll-snap-align:start;}
+  }
   section{padding:120px 0;}
   .eyebrow{color:var(--blue);}
   .sec-head{max-width:740px;margin-bottom:56px;}
@@ -670,6 +699,7 @@
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top" aria-label="The Engage Craft home"><img src="logo-light.png" alt="The Engage Craft" width="532" height="145"></a>
     <div class="nav-links" id="nav-links">
+      <a href="#creators">Creators</a>
       <a href="#services">Services</a>
       <a href="#work">Who we work with</a>
       <a href="#process">How it works</a>
@@ -693,12 +723,12 @@
       <div class="hero-copy">
         <p class="eyebrow mono">The craft behind the hype</p>
         <h1 id="hero-title">You've seen our work.<br><span class="soft">You just never saw our name.</span></h1>
-        <p class="lede">We're the team behind the reach: short-form clipping, personal fan pages, a 1000+ page distribution network and influencer campaigns, all run in-house. Real audiences, zero bots.</p>
+        <p class="lede">We're the team behind the reach: influencer campaigns with the creators we manage, short-form clipping, personal fan pages and a 1000+ page distribution network, all run in-house. Real audiences, zero bots.</p>
         <div class="hero-ctas">
           <a class="btn btn-light" href="#contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#services">See what we do</a>
+          <a class="btn btn-ghost" href="#creators">Meet our creators</a>
         </div>
         <div class="hero-stats">
           <div><b>1B+</b><span>reach delivered</span></div>
@@ -725,6 +755,26 @@
     </div>
   </section>
 
+  <!-- Creators we manage -->
+  <section class="talent-sec" id="creators" aria-labelledby="talent-title">
+    <div class="wrap">
+      <div class="talent-head reveal">
+        <div>
+          <p class="eyebrow mono">Influencer marketing &amp; talent management</p>
+          <h2 id="talent-title">Creators we manage, <em>ready for your brand.</em></h2>
+          <p>We represent food and family creators end to end: brand matching, rates, briefs, scripts and approvals. Your team deals with one point of contact.</p>
+        </div>
+        <a class="btn btn-blue" href="roster.html">See the full roster <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="talent-grid reveal" aria-label="Creators on our roster">
+        <li><a class="t-card ex" href="roster.html#fm" aria-label="Food Mintos (exclusive), view profile"><img src="roster/fm-portrait.jpg" alt="" style="object-position:center 22%" loading="lazy" width="600" height="750"><span class="t-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Exclusive</span><span class="t-info"><span class="t-name">Food Mintos</span><span class="t-meta">Recipe videos · Agra</span><span class="t-stat">670K+ avg views per reel</span></span></a></li>
+        <li><a class="t-card ex" href="roster.html#tmv" aria-label="Tedhe Medhe Vlogs (exclusive), view profile"><img src="roster/tmv-portrait.jpg" alt="" style="object-position:center" loading="lazy" width="600" height="750"><span class="t-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Exclusive</span><span class="t-info"><span class="t-name">Tedhe Medhe Vlogs</span><span class="t-meta">Family cooking · Delhi</span><span class="t-stat">332K+ YouTube subscribers</span></span></a></li>
+        <li><a class="t-card" href="roster.html#kk" aria-label="KK Family Drama, view profile"><img src="roster/kk-portrait.jpg" alt="" style="object-position:center 30%" loading="lazy" width="600" height="750"><span class="t-info"><span class="t-name">KK Family Drama</span><span class="t-meta">Family comedy · Gurugram</span><span class="t-stat">1.2M+ YouTube subscribers</span></span></a></li>
+        <li><a class="t-card" href="roster.html#tpf" aria-label="The Pahadi Family, view profile"><img src="roster/tpf-portrait.jpg" alt="" style="object-position:center" loading="lazy" width="600" height="750"><span class="t-info"><span class="t-name">The Pahadi Family</span><span class="t-meta">Family cooking · Himachal</span><span class="t-stat">1.5M+ YouTube subscribers</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Services -->
   <section id="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -733,100 +783,17 @@
         <h2 id="services-title">Everything it takes to get seen.</h2>
         <p>Pick one service or stack them. They all plug into the same network, so every clip, page and creator post travels further than it would on its own.</p>
         <nav class="svc-nav" aria-label="Services">
-          <a href="#clipping"><span>01</span>Clipping</a>
-          <a href="#fan-pages"><span>02</span>Fan pages</a>
-          <a href="#distribution"><span>03</span>Distribution</a>
-          <a href="#influencer"><span>04</span>Influencer marketing</a>
+          <a href="#influencer"><span>01</span>Influencer marketing</a>
+          <a href="#clipping"><span>02</span>Clipping</a>
+          <a href="#fan-pages"><span>03</span>Fan pages</a>
+          <a href="#distribution"><span>04</span>Distribution</a>
         </nav>
       </div>
 
-      <!-- 01 Clipping -->
-      <article class="svc" id="clipping">
+      <!-- 01 Influencer -->
+      <article class="svc" id="influencer">
         <div class="svc-copy reveal">
-          <div class="svc-label mono"><b>01</b> Short-form clipping</div>
-          <h3>Long video in. Short-form reach out.</h3>
-          <p>We cut streams, podcasts and long-form videos into short clips made for how people actually watch: a hook in the first second, platform-native pacing, captions that land. Then we push them across our own network, not just post and forget.</p>
-          <ul class="ticks">
-            <li>Built for streamers, podcasters and creators sitting on hours of footage</li>
-            <li>Hinglish and English scripting, captions and edits</li>
-            <li>Every batch distributed across the fan page network</li>
-          </ul>
-          <div class="svc-meta"><span class="pill"><b>24–72h</b> turnaround per clip batch</span></div>
-        </div>
-        <div class="svc-visual v-dark machine reveal" id="machine" data-state="0" aria-hidden="true">
-          <span class="v-label mono">How a clip is made</span>
-          <div class="m-steps"><i class="on"></i><i></i><i></i></div>
-          <span class="m-pulse"></span><span class="m-pulse"></span>
-          <div class="m-hub"><div>1000+<small>PAGES</small></div></div>
-          <div class="m-caption"><span class="m-title">A 2-hour stream comes in</span><small class="m-sub">We find the moments worth watching</small></div>
-        </div>
-      </article>
-
-      <!-- 02 Fan pages -->
-      <article class="svc flip" id="fan-pages">
-        <div class="svc-copy reveal">
-          <div class="svc-label mono"><b>02</b> Personal fan pages</div>
-          <h3>A fan page built around your name.</h3>
-          <p>Say your name is Rahul. We build and run a page like rahul_world or Rahul Universe, entirely around you. Our team creates the content and runs the page day to day, so it grows into a real audience without you having to run it yourself.</p>
-          <ul class="ticks">
-            <li>Page identity built around you, not a generic brand handle</li>
-            <li>Content creation and daily management by our team</li>
-            <li>Built to grow your personal audience and reach over time</li>
-          </ul>
-        </div>
-        <div class="svc-visual v-warm fan reveal">
-          <span class="v-label mono">Try it with your name</span>
-          <form class="fan-form" id="fan-form" novalidate>
-            <label class="sr-only" for="fan-name">Your name</label>
-            <input id="fan-name" type="text" value="Rahul" maxlength="24" autocomplete="off" placeholder="Rahul">
-            <button class="btn btn-blue" type="submit">Preview</button>
-          </form>
-          <p class="fan-err" id="fan-err" role="alert"></p>
-          <div class="handles" id="fan-handles" aria-label="Handle ideas"></div>
-          <div class="profile" aria-live="polite">
-            <div class="p-toast" id="fan-toast"><i></i><span><b id="fan-toast-name">Rahul</b> is trending in <span id="fan-city">Jaipur</span></span></div>
-            <div class="profile-top">
-              <div class="avatar"><span id="fan-initial">R</span></div>
-              <div class="p-stats">
-                <div><b>412</b>posts</div>
-                <div><b id="fan-followers">0</b>followers</div>
-                <div><b>1</b>following</div>
-              </div>
-            </div>
-            <div class="p-name" id="fan-display">Rahul Universe</div>
-            <div class="p-handle" id="fan-handle">@rahul_world</div>
-            <div class="p-bio">Daily clips, edits and moments</div>
-            <div class="p-follow">Follow</div>
-            <span class="preview-tag">PREVIEW</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 03 Distribution -->
-      <article class="svc" id="distribution">
-        <div class="svc-copy reveal">
-          <div class="svc-label mono"><b>03</b> Content distribution</div>
-          <h3>One push. 1000+ pages. Every niche.</h3>
-          <p>Our core network: over 1000 owned and operated pages across entertainment, sports, regional, gaming, meme and lifestyle niches, built over four years. One piece of content reaches many different audiences at once, each in its own niche.</p>
-          <ul class="ticks">
-            <li>Niche-matched placement instead of one-size-fits-all posting</li>
-            <li>Used for brand campaigns, film and OTT promotion, and creator content</li>
-            <li>Reach and engagement reporting across the network</li>
-          </ul>
-        </div>
-        <div class="svc-visual v-dark net reveal" id="net" aria-hidden="true">
-          <span class="v-label mono">One post, many audiences</span>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-          <span class="n-pulse"></span>
-          <div class="n-core">Your<br>post</div>
-          <span class="n-more mono">+ 990 more pages</span>
-        </div>
-      </article>
-
-      <!-- 04 Influencer -->
-      <article class="svc flip" id="influencer">
-        <div class="svc-copy reveal">
-          <div class="svc-label mono"><b>04</b> Influencer marketing</div>
+          <div class="svc-label mono"><b>01</b> Influencer marketing</div>
           <h3>The right creators, not just the biggest ones.</h3>
           <p>We match your brand with creators whose audience actually fits, from nano to macro. Selection, rate negotiation, briefs, content review and reporting are all on us. Your team approves; we execute.</p>
           <ul class="ticks">
@@ -869,6 +836,89 @@
           </div>
         </div>
       </article>
+      <!-- 02 Clipping -->
+      <article class="svc flip" id="clipping">
+        <div class="svc-copy reveal">
+          <div class="svc-label mono"><b>02</b> Short-form clipping</div>
+          <h3>Long video in. Short-form reach out.</h3>
+          <p>We cut streams, podcasts and long-form videos into short clips made for how people actually watch: a hook in the first second, platform-native pacing, captions that land. Then we push them across our own network, not just post and forget.</p>
+          <ul class="ticks">
+            <li>Built for streamers, podcasters and creators sitting on hours of footage</li>
+            <li>Hinglish and English scripting, captions and edits</li>
+            <li>Every batch distributed across the fan page network</li>
+          </ul>
+          <div class="svc-meta"><span class="pill"><b>24–72h</b> turnaround per clip batch</span></div>
+        </div>
+        <div class="svc-visual v-dark machine reveal" id="machine" data-state="0" aria-hidden="true">
+          <span class="v-label mono">How a clip is made</span>
+          <div class="m-steps"><i class="on"></i><i></i><i></i></div>
+          <span class="m-pulse"></span><span class="m-pulse"></span>
+          <div class="m-hub"><div>1000+<small>PAGES</small></div></div>
+          <div class="m-caption"><span class="m-title">A 2-hour stream comes in</span><small class="m-sub">We find the moments worth watching</small></div>
+        </div>
+      </article>
+
+      <!-- 03 Fan pages -->
+      <article class="svc" id="fan-pages">
+        <div class="svc-copy reveal">
+          <div class="svc-label mono"><b>03</b> Personal fan pages</div>
+          <h3>A fan page built around your name.</h3>
+          <p>Say your name is Rahul. We build and run a page like rahul_world or Rahul Universe, entirely around you. Our team creates the content and runs the page day to day, so it grows into a real audience without you having to run it yourself.</p>
+          <ul class="ticks">
+            <li>Page identity built around you, not a generic brand handle</li>
+            <li>Content creation and daily management by our team</li>
+            <li>Built to grow your personal audience and reach over time</li>
+          </ul>
+        </div>
+        <div class="svc-visual v-warm fan reveal">
+          <span class="v-label mono">Try it with your name</span>
+          <form class="fan-form" id="fan-form" novalidate>
+            <label class="sr-only" for="fan-name">Your name</label>
+            <input id="fan-name" type="text" value="Rahul" maxlength="24" autocomplete="off" placeholder="Rahul">
+            <button class="btn btn-blue" type="submit">Preview</button>
+          </form>
+          <p class="fan-err" id="fan-err" role="alert"></p>
+          <div class="handles" id="fan-handles" aria-label="Handle ideas"></div>
+          <div class="profile" aria-live="polite">
+            <div class="p-toast" id="fan-toast"><i></i><span><b id="fan-toast-name">Rahul</b> is trending in <span id="fan-city">Jaipur</span></span></div>
+            <div class="profile-top">
+              <div class="avatar"><span id="fan-initial">R</span></div>
+              <div class="p-stats">
+                <div><b>412</b>posts</div>
+                <div><b id="fan-followers">0</b>followers</div>
+                <div><b>1</b>following</div>
+              </div>
+            </div>
+            <div class="p-name" id="fan-display">Rahul Universe</div>
+            <div class="p-handle" id="fan-handle">@rahul_world</div>
+            <div class="p-bio">Daily clips, edits and moments</div>
+            <div class="p-follow">Follow</div>
+            <span class="preview-tag">PREVIEW</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 Distribution -->
+      <article class="svc flip" id="distribution">
+        <div class="svc-copy reveal">
+          <div class="svc-label mono"><b>04</b> Content distribution</div>
+          <h3>One push. 1000+ pages. Every niche.</h3>
+          <p>Our core network: over 1000 owned and operated pages across entertainment, sports, regional, gaming, meme and lifestyle niches, built over four years. One piece of content reaches many different audiences at once, each in its own niche.</p>
+          <ul class="ticks">
+            <li>Niche-matched placement instead of one-size-fits-all posting</li>
+            <li>Used for brand campaigns, film and OTT promotion, and creator content</li>
+            <li>Reach and engagement reporting across the network</li>
+          </ul>
+        </div>
+        <div class="svc-visual v-dark net reveal" id="net" aria-hidden="true">
+          <span class="v-label mono">One post, many audiences</span>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          <span class="n-pulse"></span>
+          <div class="n-core">Your<br>post</div>
+          <span class="n-more mono">+ 990 more pages</span>
+        </div>
+      </article>
+
     </div>
   </section>
 

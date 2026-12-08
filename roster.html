@@ -161,6 +161,33 @@
     .card .ph{aspect-ratio:5/4;}
   }
 
+
+  /* Exclusive tier */
+  .tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:0 0 22px;}
+  .tier-label{display:inline-flex;align-items:center;gap:8px;color:var(--yellow);}
+  .tier-label svg{width:13px;height:13px;}
+  .tier-sub{color:var(--night-text);font-size:15px;}
+  .tier-2{margin-top:76px;}
+  .tier-2 .tier-label{color:var(--night-muted);}
+  .grid.grid-ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+  .grid.grid-more{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;}
+  .grid.grid-ex > li:nth-child(even),.grid.grid-more > li:nth-child(even){margin-top:0;}
+  .grid-ex .card{border-color:rgba(255,210,63,0.45);box-shadow:0 0 0 1px rgba(255,210,63,0.12),0 40px 90px -40px rgba(255,170,60,0.35),0 30px 60px -30px rgba(0,0,0,0.7);}
+  .grid-ex .card:hover,.grid-ex .card:focus-visible{border-color:rgba(255,210,63,0.8);}
+  .grid-ex .card .ph{aspect-ratio:4/3;}
+  .grid-ex .card .body{padding:22px 24px 0;}
+  .grid-ex .card .nm{font-size:clamp(1.9rem,3vw,2.6rem);}
+  .grid-ex .card .stats{margin:22px -24px 0;padding:17px 24px 18px;font-size:17px;}
+  .excl{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--yellow);color:var(--night);font-size:12.5px;font-weight:700;letter-spacing:.01em;}
+  .excl svg{width:11px;height:11px;}
+  .d-hero .excl{position:static;margin-bottom:10px;}
+  @media (max-width:760px){
+    .grid.grid-ex{grid-template-columns:1fr;gap:18px;}
+    .grid-ex .card .body{padding:18px 18px 0;}
+    .grid-ex .card .stats{margin:18px -18px 0;padding:15px 18px 16px;font-size:15.5px;}
+  }
+  @media (max-width:620px){ .grid.grid-more{grid-template-columns:1fr;max-width:none;} .tier-2{margin-top:56px;} }
+
   /* Profile drawer */
   .scrim{position:fixed;inset:0;z-index:70;background:rgba(3,5,12,0.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;}
   .scrim.on{opacity:1;pointer-events:auto;}
@@ -251,7 +278,10 @@
       <div class="hero-row">
         <p class="lede">The food and family creators we manage. Tap a creator to see their numbers, recent videos and the brands they suit. Brands book them through us, and we handle everything from brief to report.</p>
       </div>
-      <ul class="grid" id="grid" aria-label="Food and family creators"></ul>
+      <div class="tier-head reveal"><p class="tier-label mono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>Exclusive to The Engage Craft</p><p class="tier-sub">Managed only by us. Book them directly through our team.</p></div>
+      <ul class="grid grid-ex" id="grid-ex" aria-label="Exclusive creators"></ul>
+      <div class="tier-head tier-2 reveal"><p class="tier-label mono">Also on our roster</p></div>
+      <ul class="grid grid-more" id="grid" aria-label="More food and family creators"></ul>
       <p class="roster-note">Followers, subscribers and average views as of November 2026. Rates on request.</p>
     </div>
   </section>
@@ -352,21 +382,21 @@
       brands:['Ecovacs']
     },
     {
-      id:'tmv', name:'Tedhe Medhe Vlogs', handle:'_.tedhemedhevlogs', people:'',
+      id:'tmv', name:'Tedhe Medhe Vlogs', handle:'_.tedhemedhevlogs', people:'', ex:true,
       cat:'Cooking vlog', hook:'Festive family vlogs', city:'Delhi', tint:'#46658a',
       about:'A Delhi family cooking everyday Indian meals and festive specials at home, mixed with mini vlogs of festivals, outings and family moments.',
       img:'roster/tmv-portrait.jpg', pos:'center',
       reels:['roster/tmv-reel-1.jpg','roster/tmv-reel-2.jpg','roster/tmv-reel-3.jpg'],
       ig:{url:'https://www.instagram.com/_.tedhemedhevlogs/', followers:'18.8K+', avg:'232K+'},
-      yt:{url:'https://www.youtube.com/@TEDHEMEDHEVLOGS-7', followers:'332K+', avg:'3.8M+'},
+      yt:{url:'https://www.youtube.com/@TEDHEMEDHEVLOGS-7', followers:'332K+', avg:'1M+'},
       fit:['Food & FMCG','Quick commerce','Kitchen appliances','Festive & gifting','Home & lifestyle'],
       brands:[]
     },
     {
-      id:'fm', name:'Food Mintos', handle:'foodmintos', people:'',
+      id:'fm', name:'Food Mintos', handle:'foodmintos', people:'', ex:true,
       cat:'Recipes', hook:'Hands-only recipes', city:'Agra', tint:'#7d5a2c',
       about:'Short, hands-only recipe videos: healthy twists, kids’ tiffin ideas, street-food favourites and festive sweets.',
-      img:'roster/fm-portrait.jpg', pos:'center 32%',
+      img:'roster/fm-portrait.jpg', pos:'center 22%',
       reels:['roster/fm-reel-1.jpg','roster/fm-reel-2.jpg','roster/fm-reel-3.jpg'],
       ig:{url:'https://www.instagram.com/foodmintos/', followers:'62.3K+', avg:'670K+'},
       yt:{url:'https://www.youtube.com/@foodmintos'},
@@ -381,11 +411,13 @@
   var sub = function(c){ return (c.people ? c.people + ' · ' : '') + '@' + c.handle; };
 
   // Cards
-  var grid = $('#grid');
-  grid.innerHTML = C.map(function(c){
+  var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  var EXCL = '<span class="excl">' + STAR + 'Exclusive</span>';
+  function cardHTML(c){
     var top = hasYT(c) ? c.yt.avg : c.ig.avg;
-    return '<li class="reveal"><button class="card" type="button" data-id="' + c.id + '" style="--tint:' + c.tint + '" aria-haspopup="dialog" aria-label="View ' + c.name + ' profile">' +
+    return '<li class="reveal"><button class="card" type="button" data-id="' + c.id + '" style="--tint:' + c.tint + '" aria-haspopup="dialog" aria-label="View ' + c.name + (c.ex ? ' (exclusive)' : '') + ' profile">' +
       '<span class="ph"><img src="' + c.img + '" alt="' + c.name + (c.people ? ', ' + c.people : '') + '" style="object-position:' + c.pos + '" loading="lazy">' +
+        (c.ex ? EXCL : '') +
         '<span class="tag">' + c.cat + '</span>' +
         '<span class="hl"><i>' + PLAY + '</i>' + top + ' avg views</span></span>' +
       '<span class="body">' +
@@ -399,7 +431,10 @@
         '</span>' +
       '</span>' +
     '</button></li>';
-  }).join('');
+  }
+  var gridEx = $('#grid-ex'), grid = $('#grid');
+  gridEx.innerHTML = C.filter(function(c){ return c.ex; }).map(cardHTML).join('');
+  grid.innerHTML = C.filter(function(c){ return !c.ex; }).map(cardHTML).join('');
 
   // Profile drawer
   var drawer = $('#drawer'), scrim = $('#scrim'), lastFocus = null;
@@ -415,7 +450,7 @@
         '<button class="d-close" type="button" aria-label="Close profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<div class="d-body">' +
         '<div class="d-hero"><img src="' + c.img + '" alt="" style="object-position:' + c.pos + '">' +
-          '<div class="cap"><h2 id="d-name">' + c.name + '</h2><p>' + sub(c) + ' · ' + c.city + '</p></div></div>' +
+          '<div class="cap">' + (c.ex ? EXCL : '') + '<h2 id="d-name">' + c.name + '</h2><p>' + sub(c) + ' · ' + c.city + '</p></div></div>' +
         '<p class="d-about">' + c.about + '</p>' +
         '<div><p class="d-label mono">Numbers</p><div class="d-stats">' +
           stat('i-ig', IG, 'Instagram followers', c.ig.followers) +
@@ -450,7 +485,7 @@
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus) lastFocus.focus();
   }
-  grid.addEventListener('click', function(e){ var card = e.target.closest('.card'); if (card) openDrawer(card.getAttribute('data-id')); });
+  [grid, gridEx].forEach(function(g){ g.addEventListener('click', function(e){ var card = e.target.closest('.card'); if (card) openDrawer(card.getAttribute('data-id')); }); });
   scrim.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function(e){
     if (!drawer.classList.contains('on')) return;
