@@ -190,7 +190,7 @@ ${['fm','kk','tmv','tpf'].map((id,i)=>{const c=C.find(x=>x.id===id);return `<art
 <article><h3>Share the brief</h3><p>Send your product link, audience, target regions, budget range and launch date. If you need paid ad usage or category exclusivity, include the duration so we can price it in.</p></article>
 <article><h3>Review the shortlist</h3><p>We check creator availability and rates. Compare the proposed Reels or Shorts, the concept and the posting schedule before approving the plan.</p></article>
 <article><h3>Approve and measure</h3><p>We coordinate scripts and content review, then share the live links and report on reach and engagement. For sales campaigns, send a tracking link or creator code with the brief.</p></article>
-<a href="/roster#contact">Request rates and availability →</a></section>`);
+<div class="actions"><a href="/roster#contact">Request rates and availability →</a><a href="/influencer-cost-calculator">Compare costs with our CPV and CPM calculator</a></div></section>`);
 page('talent-management','Creator Talent Management Agency in India',
   'Apply to The Engage Craft for food and family creator management in India. Get help with brand partnerships, rate negotiation, briefs, approvals and payments.',
   service('Creator talent management'),
@@ -207,7 +207,11 @@ ${actions('Hi The Engage Craft, I’d like to apply for representation.\nName an
 <p>Share your Instagram or YouTube link, city and the languages you create in. Pick two videos that show your usual style. Include typical recent views and audience locations if available.</p>
 <p>If someone already handles your partnerships, tell us which platforms or categories they cover. Ask about commission, exclusivity and payment terms before signing.</p>
 ${actions('Hi The Engage Craft, I’d like to apply for talent management. My channel link is ','Share your channel','Creator management application')}</section>`);
-const paths=['','roster','influencer','talent-management','creators','clips',...sorted.map(c=>c.slug)];
+page('influencer-cost-calculator','Influencer CPV & CPM Calculator in INR',
+  'Calculate cost per view and cost per thousand impressions for Instagram Reels and YouTube Shorts in Indian rupees. Compare creator quotes with a worked example.',
+  {'@type':'WebApplication',name:'Influencer cost calculator',applicationCategory:'BusinessApplication',operatingSystem:'Any',
+   offers:{'@type':'Offer',price:0,priceCurrency:'INR'}},readFileSync('tools/calculator.fragment','utf8'));
+const paths=['','influencer-cost-calculator','roster','influencer','talent-management','creators','clips',...sorted.map(c=>c.slug)];
 writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(p=>'  <url><loc>'+base+'/'+p+'</loc></url>').join('\n')}

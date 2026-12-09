@@ -56,3 +56,9 @@ footer{border-top:1px solid var(--line);padding-block:36px}
   .social{overflow-wrap:anywhere}
   body{font-size:1rem}
 }
+.calc{padding:clamp(20px,3vw,40px);border:1px solid var(--line);border-radius:24px;background:#0c1224}
+.calc label,.calc small{display:block;font-size:.9rem}
+.calc input{display:block;width:100%;padding:12px 14px;border-radius:10px;border:1px solid #758097;background:var(--ink);color:white;font:inherit;font-size:1rem;margin:6px 0 16px}
+.calc dl{margin:24px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc dd{font-size:clamp(1.5rem,3vw,2.6rem);color:var(--gold);overflow-wrap:anywhere}
+.calc button{color:white;font:inherit;font-size:.9rem;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px 0 0}
