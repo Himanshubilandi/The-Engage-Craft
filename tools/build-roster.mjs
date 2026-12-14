@@ -49,6 +49,17 @@ chdir(fileURLToPath(new URL('..',import.meta.url)));
       yt:{url:'https://www.youtube.com/@foodmintos'},
       fit:['Healthy food & snacks','Grocery & quick commerce','Kitchen tools','Kids & family brands'],
       brands:[]
+    },
+    {
+      id:'dv', name:'Devlok', handle:'devlokvlogs', people:'Devender',
+      cat:'Family vlog', hook:'Siblings, cats & chaos', city:'Dehradun', tint:'#4d6650',
+      about:'Family mini vlogs with siblings, two pet cats, home cooking, room makeovers and the everyday chaos of a busy Indian home.',
+      img:'roster/dv-portrait.jpg', pos:'center 35%',
+      reels:['roster/dv-reel-1.jpg','roster/dv-reel-2.jpg','roster/dv-reel-3.jpg'],
+      ig:{url:'https://www.instagram.com/devlokvlogs/', followers:'104K+', avg:'144K+'},
+      yt:{url:'https://www.youtube.com/@Devlok01', followers:'773K+', avg:'720K+'},
+      fit:['Pet care','Food & FMCG','Home & decor','Beauty & skincare','Home gadgets'],
+      brands:['Ramoji Film City']
     }
   ];
 
@@ -86,6 +97,7 @@ const ideas = {
   fm: ['Hands-only recipes', 'A school tiffin in three steps', 'Open on an empty lunchbox. Show how a spread or snack becomes part of a quick roll, then cut back to the packed box. Keep the ingredient and the texture visible in close-up.'],
   tmv: ['Festive family vlogs', 'The last-minute guest list', 'Start with news that relatives are on their way. A quick grocery order fills the gaps in a festive menu, and the family cooks together before the doorbell rings.'],
   kk: ['Family comedy', 'Two versions of the same snack', 'Kamlesh and Kavita each make a favourite snack with the same kitchen appliance. Let their running commentary carry the demonstration, then ask viewers which version they would try.'],
+  dv: ['Family vlogs', 'The cats get the final vote', 'Start with a new pet product or home gadget arriving at the house. The siblings argue about who it’s really for while the cats decide, then show it in everyday use around the home.'],
   tpf: ['Cooking in Himachal', 'A regional recipe in a mountain kitchen', 'Follow one pantry staple from the shelf to a pot of sarson ka saag. Show the family’s technique, the finished dish and the view from the kitchen as everyone sits down to eat.']
 };
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
